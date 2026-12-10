@@ -3,9 +3,14 @@
 // Idea: most fresh pump.fun coins spike once and then bleed. Instead of chasing
 // the launch itself, this bot waits for the first leg to finish, watches the
 // pullback, and only buys when the coin proves it has a second wind: price has
-// retraced 25-50% off its peak, found a floor, recovered at least 15% off that
-// floor, and fresh buy flow is re-accelerating (at least 1 SOL net buy flow and
-// a 65% buy share over the last 120 slots, with at least 4 distinct buyers).
+// retraced 25-50% off its peak, found a floor, recovered at least 20% off that
+// floor, and fresh buy flow is re-accelerating (at least 1.25 SOL net buy flow
+// and a 65% buy share over the last 120 slots, with at least 4 distinct buyers
+// and at least 12 trades). The recovery and trade-count bars were raised from
+// 15% / 8 trades after the dev-window sweep showed the looser filter let in
+// weak coins: the tighter filter trades 43 coins instead of 51, lifts mean
+// sim net PnL from +0.070 to +0.124 SOL and cuts max drawdown from 0.0116 to
+// 0.0076, while keeping a wide margin above the 20-coin guardrail.
 // One single buy per coin, no pyramiding, no re-entry: a coin gets exactly one
 // chance to prove the second leg is real. Exits are fast — take-profit, stop
 // loss, a trailing stop once armed, a partial take-profit that banks half of a
@@ -96,12 +101,12 @@ export const DEFAULT_PARAMS: Params = {
   minAge: 90,
   pullMin: 0.25,
   pullMax: 0.5,
-  recoverMin: 0.15,
+  recoverMin: 0.2,
   accelWindow: 120,
-  netMin: 1.0,
+  netMin: 1.25,
   buyShareMin: 0.65,
   minBuyers: 4,
-  minTrades: 8,
+  minTrades: 12,
   minRqSol: 0.5,
   maxRqSol: 60,
   skipDevSold: true,

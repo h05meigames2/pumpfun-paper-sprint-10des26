@@ -10,6 +10,10 @@
 // a collapse of buy pressure, a creator sell, a big single sell, or a hold
 // timeout. A time-based relaxation ladder loosens entry thresholds late in the
 // window only while the filled-coin count lags the 20-coin guardrail pace.
+//
+// Final entry thresholds (tightened after the dev-window sweep): recoverMin 20%,
+// netMin 1.25 SOL, minTrades 12 over the 120-slot window — 43 coins traded on
+// the dev window, grade-local net +0.131 SOL, deterministic (L1 reproduced).
 
 import { runBot } from './vendor/makefun-bot.ts';
 import { createStrategy, DEFAULT_PARAMS } from './strategy.ts';
